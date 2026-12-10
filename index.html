@@ -260,15 +260,15 @@ function spin(extraRot,dir,dur){
   let tf;
   if(dir>=0){const k=Math.ceil((theta+extraRot*TAU-base)/TAU);tf=base+k*TAU;}
   else{const k=Math.floor((theta-extraRot*TAU-base)/TAU);tf=base+k*TAU;}
-  const t0=performance.now(),th0=theta;
+  const t0=performance.now(),th0=theta,P=profile(Math.abs(tf-th0));dur=P.T;
   (function step(now){
     const pr=Math.min(1,(now-t0)/(dur*1000));
-    const e=1-Math.pow(1-pr,4);
+    const e=P.f(pr*P.T)/Math.abs(tf-th0);
     setTheta(th0+(tf-th0)*e);
     if(pr<1)requestAnimationFrame(step);else finish(wi);
   })(t0);
 }
-function finish(wi){
+function profile(D){const vc=.9,Dt=Math.min(D*.2,.8+rand()*.3),D1=D-Dt,v0=D/1.5,k=(v0-vc)/D1,T1=Math.log(v0/vc)/k,TB=2*Dt/vc;return{T:T1+TB,f:t=>t<T1?(v0/k)*(1-Math.exp(-k*t)):(t<T1+TB?D1+Dt*(1-Math.pow(1-(t-T1)/TB,2)):D)};}function finish(wi){
   spinning=false;$('spin').disabled=false;
   const p=W.list[wi];
   const n=S.history.length+1;
