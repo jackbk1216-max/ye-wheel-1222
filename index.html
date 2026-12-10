@@ -82,7 +82,7 @@ textarea{width:100%;height:200px;border-radius:12px;border:1px solid #ffffff33;b
 </head>
 <body>
 <h1>🎄 송년회 경품 추첨 🎁</h1>
-<p class="sub">직급별로 칸 크기가 달라요 · 칸이 넓을수록 잘 뽑혀요</p>
+<p class="sub">직급별로 칸 크기가 달라요 · 당첨된 사람은 다음 추첨에서 빠져요</p>
 <div id="legend"></div>
 <div id="now">-</div>
 <div id="stage"><div id="pointer"></div><canvas id="wheel"></canvas></div>
@@ -153,7 +153,7 @@ const wOf=r=>{const v=parseFloat(S.weights[r]);return isFinite(v)&&v>0?v:(r===''
 
 let W={list:[],bounds:[],total:0};
 function rebuild(){
-  const list=parse(S.text).filter(p=>S.off.indexOf(p.name)<0);
+  const list=parse(S.text).filter(p=>S.off.indexOf(p.name)<0&&!S.history.some(h=>h.name===p.name));
   let total=0;list.forEach(p=>{p.w=wOf(p.rank);total+=p.w;});
   let acc=0;const bounds=[];const seen={};
   list.forEach(p=>{
@@ -284,8 +284,8 @@ function showWin(p,n){
   $('win').classList.add('on');
   fanfare(big);confetti(big?260:150);
 }
-$('wok').onclick=()=>$('win').classList.remove('on');
-$('wundo').onclick=()=>{S.history.pop();save();renderResults();updateButton();$('win').classList.remove('on');};
+$('wok').onclick=()=>{$('win').classList.remove('on');rebuild();lastIdx=-1;setTheta(theta);};
+$('wundo').onclick=()=>{S.history.pop();save();renderResults();$('win').classList.remove('on');rebuild();lastIdx=-1;setTheta(theta);};
 
 function renderResults(){
   const el=$('results');el.innerHTML='';
@@ -375,7 +375,7 @@ $('shSave').onclick=()=>{
   save();rebuild();lastIdx=-1;setTheta(theta);$('sheet').classList.remove('on');
 };
 $('btnMute').onclick=()=>{S.mute=!S.mute;save();$('btnMute').textContent=S.mute?'🔇 소리 꺼짐':'🔊 소리';};
-$('btnClear').onclick=()=>{if(S.history.length&&!confirm('당첨 기록을 모두 지울까요?'))return;S.history=[];save();renderResults();updateButton();};
+$('btnClear').onclick=()=>{if(S.history.length&&!confirm('당첨 기록을 모두 지울까요?'))return;S.history=[];save();renderResults();rebuild();lastIdx=-1;setTheta(theta);};
 
 window.addEventListener('resize',draw);
 $('btnMute').textContent=S.mute?'🔇 소리 꺼짐':'🔊 소리';
