@@ -6,7 +6,7 @@
 <title>송년회 경품 룰렛</title>
 <style>
 :root{--gold:#ffd166;--bg1:#0b1437}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg opacity='.3'%3E%3Cg transform='translate(70 80) rotate(-28)'%3E%3Crect x='-5' y='26' width='10' height='38' rx='3' fill='%23d9a066'/%3E%3Cellipse rx='28' ry='32' fill='%23e63946'/%3E%3Cellipse rx='28' ry='32' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/g%3E%3Cg transform='translate(240 215) rotate(32)'%3E%3Crect x='-5' y='26' width='10' height='38' rx='3' fill='%23d9a066'/%3E%3Cellipse rx='28' ry='32' fill='%233a86ff'/%3E%3Cellipse rx='28' ry='32' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/g%3E%3Ccircle cx='215' cy='60' r='9' fill='%23fff'/%3E%3Ccircle cx='95' cy='245' r='8' fill='%23ffd166'/%3E%3Ccircle cx='300' cy='120' r='6' fill='%23fff'/%3E%3Ccircle cx='30' cy='180' r='5' fill='%23ffd166'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M160 140l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Cpath d='M270 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Cpath d='M40 300l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/320px 320px;animation:bgmove 80s linear infinite}@keyframes bgmove{to{background-position:320px 320px}}
 html,body{margin:0}
 body{
   font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
@@ -16,7 +16,7 @@ body{
 }
 h1{margin:6px 0 2px;font-size:22px;letter-spacing:-.5px;text-align:center}
 .sub{margin:0 0 10px;font-size:13px;opacity:.7;text-align:center}
-#legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px;max-width:440px}
+#legend{display:none}
 .chip{font-size:12px;padding:4px 9px;border-radius:99px;background:#ffffff18;border:1px solid #ffffff22;display:inline-flex;align-items:center;gap:6px}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block}
 #now{
@@ -81,7 +81,7 @@ textarea{width:100%;height:200px;border-radius:12px;border:1px solid #ffffff33;b
 </style>
 </head>
 <body>
-<h1>🎄 송년회 경품 추첨 🎁</h1>
+<h1>🏓 탁구 송년회 경품 추첨 🎄</h1>
 <p class="sub">모두 같은 확률 · 당첨된 사람은 다음 추첨에서 빠져요</p>
 <div id="legend"></div>
 <div id="now">-</div>
@@ -209,7 +209,7 @@ function draw(){
   // hub
   g.beginPath();g.arc(cx,cy,R*0.13,0,TAU);g.fillStyle='#ffd166';g.fill();
   g.lineWidth=3;g.strokeStyle='#fff';g.stroke();
-  g.font=(R*0.13).toFixed(0)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#14102e';g.fillText('🎄',cx,cy+1);
+  g.font=(R*0.13).toFixed(0)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#14102e';g.fillText('🏓',cx,cy+1);
 }
 const pointerEl=$('pointer');
 function setTheta(th){
