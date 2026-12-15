@@ -82,7 +82,7 @@ textarea{width:100%;height:200px;border-radius:12px;border:1px solid #ffffff33;b
 </head>
 <body>
 <h1>🎄 송년회 경품 추첨 🎁</h1>
-<p class="sub">직급별로 칸 크기가 달라요 · 당첨된 사람은 다음 추첨에서 빠져요</p>
+<p class="sub">모두 같은 확률 · 당첨된 사람은 다음 추첨에서 빠져요</p>
 <div id="legend"></div>
 <div id="now">-</div>
 <div id="stage"><div id="pointer"></div><canvas id="wheel"></canvas></div>
@@ -118,9 +118,9 @@ textarea{width:100%;height:200px;border-radius:12px;border:1px solid #ffffff33;b
 const TAU=Math.PI*2;
 const DEFAULT_TEXT=['홍길동 주임','장하늘 주임','오세진 주임','유나래 주임','문가온 주임','배소리 주임','신다온 주임','전하준 주임','김철수 주임','이영희 선임','한도윤 선임','서지안 선임','박민수 책임','최지우 책임','정하윤 책임','임도현 책임','송서아 책임','권태오 책임','황보람 책임','안예준 책임','류시안 책임','차서준 책임','정대리 상무보','한상무 상무','강상무 상무'].join('\n');
 const RANKS=['주임','선임','책임','상무보','상무'];
-const DEF_W={'주임':4,'선임':3,'책임':2,'상무보':1,'상무':1};
+const DEF_W={'주임':1,'선임':1,'책임':1,'상무보':1,'상무':1};
 const COLORS={'주임':['#38bdf8','#7dd3fc'],'선임':['#34d399','#86efac'],'책임':['#fbbf24','#fde68a'],'상무보':['#f472b6','#f9a8d4'],'상무':['#a855f7','#c084fc'],'':['#94a3b8','#cbd5e1']};
-const KEY='yearend-roulette-v1';
+const KEY='yearend-roulette-v2';
 
 let S={text:DEFAULT_TEXT,weights:Object.assign({},DEF_W),off:[],history:[],prizes:3,mute:false};
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);S=Object.assign(S,o);S.weights=Object.assign({},DEF_W,o.weights||{});}}catch(e){}
@@ -149,7 +149,7 @@ function parse(text){
     return{name:t.slice(0,-1).join(' '),rank:normRank(t[t.length-1])};
   });
 }
-const wOf=r=>{const v=parseFloat(S.weights[r]);return isFinite(v)&&v>0?v:(r===''?2:2);};
+const wOf=r=>{const v=parseFloat(S.weights[r]);return isFinite(v)&&v>0?v:1;};
 
 let W={list:[],bounds:[],total:0};
 function rebuild(){
@@ -280,7 +280,7 @@ function showWin(p,n){
   $('wp').textContent='🎉 '+n+'번째 경품 당첨! 🎉';
   $('wn').textContent=p.name;
   $('wr').textContent=p.rank||'';
-  $('wx').textContent=big?'👑 '+p.rank+'님이 '+(p.chance*100).toFixed(1)+'%를 뚫으셨습니다!!':'당첨 확률 '+(p.chance*100).toFixed(1)+'%';
+  $('wx').textContent=big?'👑 '+p.rank+'님 당첨!! 축하드립니다 🎊':'당첨 확률 '+(p.chance*100).toFixed(1)+'%';
   $('win').classList.add('on');
   fanfare(big);confetti(big?260:150);
 }
